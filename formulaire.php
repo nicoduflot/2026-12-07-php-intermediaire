@@ -2,19 +2,30 @@
 /* Lancer la session php pour utiliser $_SESSION */
 session_start();
 
+include './src/includes/autoload.php';
+/*
+Récupérer le compte créé sur la page index.php
+$moncompte = unserialize($_SESSION['monCompte']);
+var_dump($moncompte);
+var_dump($moncompte->getNom());
+*/
+date_default_timezone_set('Europe/Paris');
+echo date("Y-m-d-H-i");
 /* la création de fichier est lancée */
+if( isset($_POST['createFile']) && $_POST['createFile'] === 'Envoyer' ){
+    /*
+    On va utiliser le tite pour générer le nom de fichier
+    Mais les noms de fichiers ne doivent généralement pas contenir : 
+        espace, caractères spéciaux, etc.
+    => utiliser une fonction maison pour créer un slug du titre
+    */
 
-        /*
-        On va utiliser le tite pour générer le nom de fichier
-        Mais les noms de fichiers ne doivent généralement pas contenir : 
-            espace, caractères spéciaux, etc.
-        => utiliser une fonction maison pour créer un slug du titre
-        */
+    /* création des répéertoires s'ils n'existent pas */
 
-        /* création des répéertoires s'ils n'existent pas */
-
-        /* création du fichier texte */
-
+    /* création du fichier texte */
+    
+}
+    
 
 /* téléversement de fichiers */
 
@@ -158,42 +169,58 @@ session_start();
             </article>
             <article class="col-md-6">
                 <?php
-                
+                var_dump($_POST);
                 /* le formulaire a été envoyé et est correct */
-                
+                if( isset($_POST['formeSent']) &&  $_POST['formeSent'] === 'Envoyer'){
+                    /* récupération des données */
+                    $nom = isset($_POST['nom']) ? $_POST['nom'] : '';
+                    $email = isset($_POST['email']) ? $_POST['email'] : '';
+                    $typeDemande = isset($_POST['type-demande']) ? $_POST['type-demande'] : '';
+                    $personne = isset($_POST['personne']) ? $_POST['personne'] : '';
+                    $diffEmail = isset($_POST['diff-email']) ? 'Campagne emailling' : '';
+                    $diffTel = isset($_POST['diff-tel']) ? 'Télé-opérateurs' : '';
+                    $diffRadio = isset($_POST['diff-radio']) ? 'Publicités radio' : '';
+                    $diffTv = isset($_POST['diff-tv']) ? 'Publicités télévision' : '';
+                    $detail = isset($_POST['detail']) ? $_POST['detail'] : '';
                     ?>
                     <div class="h4">Résultats du formulaire</div>
                     <p>
-                        <?php  ?>
+                        <?= $nom  ?>
                     </p>
                     <p>
-                        <?php ?>
+                        <?= $email ?>
                     </p>
                     <p>
-                        <?php ?>
+                        <?= $typeDemande ?>
                     </p>
                     <p>
-                        <?php ?>
+                        <?= $personne ?>
                     </p>
                     <p>
-                        Emailling : <?php ?> <br />
-                        Téléphone : <?php ?> <br />
-                        Radio : <?php ?> <br />
-                        TV : <?php ?> <br />
+                        Emailling : <?= $diffEmail ?> <br />
+                        Téléphone : <?= $diffTel ?> <br />
+                        Radio : <?= $diffRadio ?> <br />
+                        TV : <?= $diffTv ?> <br />
                     </p>
                     <p>
-                       <?php ?>
+                       <?= $detail ?>
                     </p>
-                    <?php
+                    <?php                    
+                }
                 
                 ?>
                 <h2>Les fichiers</h2>
                 <h3>Ouverture et fermeture d'un fichier</h3>
                 <p>
-                    fopen() et fclose()
+                    fopen() et fcloxse()
                 </p>
                 <?php
-                
+                if( !$monFichierTexte = fopen('./files/file.txt', 'r') ){
+                    echo '<p>Echec lors de l\'ouverture du fichier</p>';
+                }else{
+                    echo '<p>Le fichier est présent et ouvert</p>';
+                    fclose($monFichierTexte);
+                }
                 ?>
                 <h5>Les options d'ouverture de fichier</h5>
                 <table class="table table-dark table-striped">
@@ -327,17 +354,39 @@ session_start();
                 <p>
                     fread()
                 </p>
-                <pre>
+                <div class="table-responsive">
                 <?php
-                
+                if( !$monFichierTexte = fopen('./files/file.txt', 'r') ){
+                    echo '<p>Echec lors de l\'ouverture du fichier</p>';
+                }else{
+                    echo '<p>Le fichier est présent et ouvert</p>';
+                    echo '<pre>'. fread($monFichierTexte, filesize('./files/file.txt')) .'</pre>';
+                    fclose($monFichierTexte);
+                }
                 ?>
-                </pre>
+                </div>
             </article>
             <article class="col-md-6">
                 <h4>Lire un fichier en parcellaire fgets()</h4>
-                <?php
-                
-                ?>
+                <div class="table-responsive">
+                    <?php
+                    if( !$monFichierTexte = fopen('./files/file.txt', 'r') ){
+                        echo '<p>Echec lors de l\'ouverture du fichier</p>';
+                    }else{
+                        echo '<p>Le fichier est présent et ouvert</p>';
+                        echo '<pre>'. fgets($monFichierTexte) .'</pre>';
+                        echo '<pre>'. fgets($monFichierTexte, 10) .'</pre>';
+                        echo '<pre>'. fgets($monFichierTexte) .'</pre>';
+                        echo '<pre>'. fgets($monFichierTexte) .'</pre>';
+                        echo '<pre>';
+                        while(!feof($monFichierTexte)){
+                            echo fgets($monFichierTexte);
+                        }
+                        echo '</pre>';
+                        fclose($monFichierTexte);
+                    }
+                    ?>
+                </div>
             </article>
             <article class="col-md-6">
                 <h3>Créer des fichiers</h3>

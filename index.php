@@ -1,8 +1,10 @@
 <?php
 session_start();
 /* appel de la classe de l'objet compte */
-require_once './src/Classes/Banque/Compte.php';
-require_once './src/Utils/Tools.php';
+//require_once './src/Classes/Banque/Compte.php';
+//require_once './src/Utils/Tools.php';
+/* L'autoload évite de faire les appels require once sur chacune des pages */
+include './src/includes/autoload.php';
 
 use App\Banque\Compte;
 use Utils\Tools;
