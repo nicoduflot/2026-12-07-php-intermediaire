@@ -6,7 +6,7 @@ include './src/includes/autoload.php';
 
 use Utils\Tools;
 
-echo Tools::makeSlug('Éléments avec une génération de pépé & de loser !');
+echo Tools::makeSlug('?Éléments avec une génération de pépé & de loser !');
 
 /*
 Récupérer le compte créé sur la page index.php
@@ -15,7 +15,7 @@ var_dump($moncompte);
 var_dump($moncompte->getNom());
 */
 date_default_timezone_set('Europe/Paris');
-echo date("Y-m-d-H-i");
+echo '<br />'.date("Y-m-d-H-i");
 /* la création de fichier est lancée */
 if( isset($_POST['createFile']) && $_POST['createFile'] === 'Envoyer' ){
     /*
@@ -52,7 +52,6 @@ if( isset($_POST['createFile']) && $_POST['createFile'] === 'Envoyer' ){
     include './src/Utils/head.php';
     ?>
 </head>
-
 <body data-bs-theme="dark">
     <header>
         <div class="container">

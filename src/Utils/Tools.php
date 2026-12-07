@@ -13,20 +13,31 @@ class Tools{
 
     /* fonction slug : transformer un mot ou une phrase en nom de fichier correct */
     public static function makeSlug(string $text) : string {
-        /* convertir le texte en minuscule */
-        $text = strtolower($text);
-        $text = preg_replace(
-            /* remplacer les caractères spéciaux par des tirets */
-            array('/&.*/', '/\W/'), '-',
-            /* remplacer les caractères accentué par leur équivalent sans accent */
-            preg_replace(
-                '/&([A-Za-z]{1,2})(grave|acute|circ|cedil|uml|lig);/',
-                '$1',
-                htmlentities($text, ENT_QUOTES, 'UTF-8')
-            )
+
+        $text = str_replace('&', '-', $text);
+        
+        $text = htmlentities($text, ENT_QUOTES, 'UTF-8');
+
+        $text = 
+        /* remplacer les caractères accentué par leur équivalent sans accent */
+        preg_replace(
+            '/&([A-Za-z]{1,2})(grave|acute|circ|cedil|uml|lig);/',
+            '$1', 
+            $text                
         );
+
+        /* convertir le texte en minuscule */
+        $text = mb_strtolower($text, 'UTF-8');
+
+        /* Remplace tout caractère non alphanumérique par un tiret */
+        $text = preg_replace('/[^a-z0-9]+/', '-', $text);
+
         /* transformer les tirets multiples par un seul tiret */
         $text = preg_replace('/-+/', '-', $text);
+
+        /* Retirer les tirets en début et fin de chaîne */
+        $text = trim($text, '-');
+
         return $text;
     }
 
