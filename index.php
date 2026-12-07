@@ -1,4 +1,11 @@
 <?php
+session_start();
+/* appel de la classe de l'objet compte */
+require_once './src/Classes/Banque/Compte.php';
+require_once './src/Utils/Tools.php';
+
+use App\Banque\Compte;
+use Utils\Tools;
 
 ?>
 <!DOCTYPE html>
@@ -27,7 +34,7 @@
                     <h2>Principes de la POO</h2>
                 </header>
                 <p>
-                    Un objet est la réprésentation de quelque chose de matériel ou non à laquelle on associe des propriétés et des actions.
+                    Un objet est la réprésentation de quelque chose de matériel ou non à auquel on associe des propriétés et des actions.
                 </p>
                 <p>
                     Une voiture, un compte bancaire, un personnage, etc peuvent être définis en tant qu'objets.
@@ -80,11 +87,32 @@
                     Le constructeur sert a contruire l'objet lors de son instantiation. Il peut contenir du code et il définit les variables a renseigner lors de l'instanciation.
                 </p>
                 <p>
+                    <?= Compte::welcomeUser() ?>
+                </p>
+                <p>
+                    <?php
+                    $monCompte = new Compte('Duflot', 'Nicolas', 'CCP-987654', '0123456','RIB DUFLOT', 'IBAN DUFLOT');
+                    var_dump($monCompte);
+                    ?>
+                </p>
+                <p>
                     Comme les attributs sont privés, il faut, pour pouvoir les lire et / ou les modifier, créer des méthodes particulières, nommées getter ( ou Assesseur, pour les lire) et setter (ou Mutateur, pour les modifier).
                 </p>
-                <?php
-                
-                ?>
+                <p>
+                    <?php
+                    var_dump($monCompte->getNom());
+                    var_dump($monCompte->getNumagence());
+                    var_dump($monCompte->setSolde(1500));
+                    var_dump($monCompte->modifierSolde(1000));
+                    $compteDestinataire =  new Compte('Dupont', 'Bertrand', 'CCP-01234', '98765','RIB DUPONT', 'IBAN DUPONT', 2000);
+                    var_dump($compteDestinataire);
+                    $monCompte->virement(-200, $compteDestinataire);
+                    $monCompte->virement(2800, $compteDestinataire);
+                    $monCompte->virement(200, $compteDestinataire);
+                    var_dump($monCompte);
+                    var_dump($compteDestinataire);
+                    ?>
+                </p>
                 <h2>Les classes statiques</h2>
                 <p>
                     Se sont des classes, généralement sans constructeur, qui contiennent une série de méthodes que l'on peut invoquer sans avoir besoin de créer une instance de la classe.
@@ -92,9 +120,12 @@
                 <p>
                     Il est d'ailleurs IMPOSSIBLE de créer une instance de classe si elle ne possèdent pas de constructeur
                 </p>
-                <?php
-                
-                ?>
+                <p>
+                    <?php
+                    echo Tools::PI.'<br />';
+                    echo Tools::circo(3);
+                    ?>
+                </p>
             </article>
             
             <article>
@@ -233,7 +264,7 @@ $user2 = new AdminUser();
                 </p>
                 <h3>Serialize / unserialize</h3>
                 <p>
-                    En utilisant les session PHP, il est possible d'y enregistrer l'objet créé.
+                    En utilisant les sessions PHP, il est possible d'y enregistrer l'objet créé.
                 </p>
                 <p>
                     <code>$_SESSION['objetSession'] = serialize($objetScript);</code>
@@ -249,6 +280,12 @@ $user2 = new AdminUser();
                 </p>
                 <p>
                     En associant donc le destructeur avec l'enregistrement en session de l'objet, on peut donc créer un objet sur une page et l'utiliser sur les autres pages du site ou de l'application.
+                </p>
+                <p>
+                    <?php
+                    $_SESSION['monCompte'] = serialize($monCompte);
+                    var_dump($_SESSION);
+                    ?>
                 </p>
             </article>
             
