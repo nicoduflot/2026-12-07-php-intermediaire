@@ -20,7 +20,7 @@ class Tools{
             array('/&.*/', '/\W/'), '-',
             /* remplacer les caractères accentué par leur équivalent sans accent */
             preg_replace(
-                '',
+                '/&([A-Za-z]{1,2})(grave|acute|circ|cedil|uml|lig);/',
                 '$1',
                 htmlentities($text, ENT_QUOTES, 'UTF-8')
             )

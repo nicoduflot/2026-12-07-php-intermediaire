@@ -3,6 +3,11 @@
 session_start();
 
 include './src/includes/autoload.php';
+
+use Utils\Tools;
+
+echo Tools::makeSlug('Éléments avec une génération de pépé & de loser !');
+
 /*
 Récupérer le compte créé sur la page index.php
 $moncompte = unserialize($_SESSION['monCompte']);
