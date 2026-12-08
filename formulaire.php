@@ -48,12 +48,31 @@ if( isset($_POST['createFile']) && $_POST['createFile'] === 'Envoyer' ){
     
 
 /* téléversement de fichiers */
-
+$messageUpload = '';
+if( isset($_POST['uploadFile']) && $_POST['uploadFile'] === 'Charger' ){
+    $uploadDir = './uploads/';
+    /*var_dump($uploadDir.basename($_FILES['fichier']['name']));*/
+    $uploadFile = $uploadDir.basename($_FILES['fichier']['name']);
+    /*echo $uploadFile;*/
     /* Si le répertoire n'existe pas */
-
+    if(!file_exists($uploadDir)){
+        mkdir($uploadDir, 0777);
+    }
     /* gestion fichiers en doublon */
-
+    if(file_exists($uploadFile)){
+        $uploadFile = $uploadDir.'copy-'.basename($_FILES['fichier']['name']);
+    }
     /* on déplace le fichier du répertoire temporaire du serveur vers le répertoire final */
+    if(move_uploaded_file($_FILES['fichier']['tmp_name'], $uploadFile)){
+        $messageUpload = 'Votre fichier '. $_FILES['fichier']['name'] . ' a bien été téléversé.';
+        $_SESSION['stateUpload'] = true;
+    }else{
+        $messageUpload = 'Fichier erroné ou erreur de téléversement';
+        $_SESSION['stateUpload'] = false;
+    }
+    $_SESSION['messageUpload'] = $messageUpload;
+    /*header('location: ./formulaire.php');*/
+}
     
 ?>
 <!DOCTYPE html>
@@ -409,7 +428,7 @@ if( isset($_POST['createFile']) && $_POST['createFile'] === 'Envoyer' ){
             </article>
             <article class="col-md-6">
                 <h3>Créer des fichiers</h3>
-                <form method="post" id="createFile">
+                <form method="post" id="createFile" accept-charset="UTF-8">
                     <div class="mb-3">
                         <label class="form-label" for="titre">Titre :</label>
                         <input class="form-control" type="text" name="titre" value="" required placeholder="titre fichier" />
@@ -431,17 +450,26 @@ if( isset($_POST['createFile']) && $_POST['createFile'] === 'Envoyer' ){
             <article class="col-md-6">
                 <h3>Liste des fichiers créées et leurs répertoires</h3>
                 <?php
-                
+                echo Tools::dirMap('./files/wiki');
                 ?>
             </article>
             <article class="col-md-6">
                 <h3>Téléverser des fichiers</h3>
-                <?php  ?>
-                    <div class="alert <?php ?> alert-dismissible fade show" role="alert">
+                <?php if( isset($_SESSION['messageUpload']) )
+                {
+                    ?>
+                    <div class="alert <?php echo ($_SESSION['stateUpload'])? 'alert-success' : 'alert-danger' ?> alert-dismissible fade show" role="alert">
                         <?php ?>
+                        <p>
+                            <?= $_SESSION['messageUpload'] ?>
+                        </p>
                         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
-                <?php ?>
+                    <?php
+                    unset($_SESSION['messageUpload']);
+                    unset($_SESSION['stateUpload']);
+                }
+                ?>
                 <form enctype="multipart/form-data" method="post" action="./formulaire.php" id="uploadFile">
                     <input type="hidden" name="MAX_FILE_SIZE" value="30000000" />
                     <div class="mb-3">
@@ -459,9 +487,9 @@ if( isset($_POST['createFile']) && $_POST['createFile'] === 'Envoyer' ){
                 </form>
             </article>
             <article class="col-md-6">
-                <h3>Liste des fichiers créées et leurs répertoires</h3>
+                <h3>Liste des fichiers uploadés et leurs répertoires</h3>
                 <?php
-                
+                echo Tools::dirMap('./uploads');
                 ?>
             </article>
         </section>

@@ -1,9 +1,69 @@
 <?php
-/* on viens de la page principale en modification ou suppression d'un jeu */
+use Utils\Tools;
 
+include './src/includes/autoload.php';
+
+$formMod = false;
+$formSup = false;
+$modBdd = false;
+$id = '';
+$bdd = Tools::setBdd();
+/* on viens de la page principale en modification ou suppression d'un jeu */
+if( isset($_GET['action']) && $_GET['action'] !== '' && isset($_GET['idJV']) && $_GET['idJV'] !== '' ){
+    $idJV = $_GET['idJV'];
+    $formMod = ($_GET['action'] === 'mod');
+    $formSup = ($_GET['action'] === 'sup');
     /* on récupère les informations du jeu */
+    $sql = 'SELECT * FROM `jeux_video` WHERE `ID` = :id ';
+    $params = ['id' => $idJV];
+    $req = $bdd->prepare($sql);
+    $req->execute($params);
+    if(!$infosJeu = $req->fetch(PDO::FETCH_ASSOC)){
+        $nom = '';
+        $possesseur = '';
+        $console = '';
+        $prix = '';
+        $nbre_joueurs_max = '';
+        $commentaires = '';
+        $id = '';
+    }else{
+        $nom = $infosJeu['nom'];
+        $possesseur = $infosJeu['possesseur'];
+        $console = $infosJeu['console'];
+        $prix = $infosJeu['prix'];
+        $nbre_joueurs_max = $infosJeu['nbre_joueurs_max'];
+        $commentaires = $infosJeu['commentaires'];
+        $id = $infosJeu['ID'];
+    }
+}
+
+var_dump($_POST);
 
 /* Cas modification ou suppression ou demande non traitée */
+if( isset($_POST['modBdd']) ){
+    switch($_POST['modBdd']){
+        case 'modJeu':
+            echo 'modJeu';
+            $sql = '';
+            $modBdd = true;
+        break;
+        case 'supJeu' :
+            $sql = '';
+            $modBdd = true;
+        break;
+        default:
+            $modBdd = false;
+    }
+}
+
+if($modBdd){
+    $params = $_POST;
+    unset($params['modBdd']);
+    $bdd = Tools::setBdd();
+    //prepare
+    //execute
+    //header
+}
 
 ?>
 <!DOCTYPE html>
@@ -35,43 +95,43 @@
                 </header>
                 <?php
                 /* Modification d'un jeu */
-                
+                if($formMod && $id !== '' ){
                 ?>
                     <h3>Modifier le jeu </h3>
                     <form method="post" action="./actionJV.php">
-                        <input type="hidden" name="ID" value="<?php ?>" />
+                        <input type="hidden" name="ID" value="<?= $id ?>" />
                         <fieldset class="form-group my-2">
                             <label for="nom" class="form-label">Nom</label>
-                            <input type="text" class="form-control" name="nom" id="nom" value="<?php ?>" />
+                            <input type="text" class="form-control" name="nom" id="nom" value="<?= $nom ?>" />
                         </fieldset>
                         <fieldset class="form-group my-2">
                             <label for="possesseur" class="form-label">Possesseur</label>
-                            <input type="text" class="form-control" name="possesseur" id="possesseur" value="<?php ?>" />
+                            <input type="text" class="form-control" name="possesseur" id="possesseur" value="<?= $possesseur ?>" />
                         </fieldset>
                         <fieldset class="form-group my-2">
                             <label for="console" class="form-label">Console</label>
-                            <input type="text" class="form-control" name="console" id="console" value="<?php ?>" />
+                            <input type="text" class="form-control" name="console" id="console" value="<?= $console ?>" />
                         </fieldset>
                         <fieldset class="form-group my-2">
                             <label for="prix" class="form-label">Prix</label>
-                            <input type="text" class="form-control" name="prix" id="prix" value="<?php ?>" />
+                            <input type="text" class="form-control" name="prix" id="prix" value="<?= $prix ?>" />
                         </fieldset>
                         <fieldset class="form-group my-2">
                             <label for="nbJmax" class="form-label">Nombre de joueurs max</label>
-                            <input type="text" class="form-control" name="nbre_joueurs_max" id="nbre_joueurs_max" value="<?php ?>" />
+                            <input type="text" class="form-control" name="nbre_joueurs_max" id="nbre_joueurs_max" value="<?= $nbre_joueurs_max ?>" />
                         </fieldset>
                         <fieldset class="form-group my-2">
                             <label for="commentaires" class="form-label">Commentaire</label>
-                            <input type="text" class="form-control" name="commentaires" id="commentaires" value="<?php ?>" />
+                            <input type="text" class="form-control" name="commentaires" id="commentaires" value="<?= $commentaires ?>" />
                         </fieldset>
                         <p class="my-2">
                             <button class="btn btn-outline-primary" name="modBdd" type="submit" value="modJeu">Modifier le jeu</button>
                         </p>
                     </form>
                 <?php
-                
+                }
                 /* Suppression d'un jeu */
-                
+                if($formSup && $id !== ''){
                 ?>
                     <h3>Supprimer le jeu </h3>
                     <form method="post" action="./actionJV.php">
@@ -83,13 +143,13 @@
                         </p>
                     </form>
                 <?php
-                
+                }
                 /* le jeu n'existe pas */
-                
+                if($id === '' && !$modBdd){
                     ?>
                     <h3>Le jeu recherché n'existe pas</h3>
                     <?php
-                
+                }
                 ?>
             </article>
         </section>

@@ -30,16 +30,16 @@ SET time_zone = "+00:00";
 DROP TABLE IF EXISTS `jeux_video`;
 CREATE TABLE IF NOT EXISTS `jeux_video` (
   `ID` int UNSIGNED NOT NULL AUTO_INCREMENT,
-  `nom` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT 'No name',
-  `possesseur` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT 'John Doe',
-  `console` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT 'No console',
+  `nom` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT 'No name',
+  `possesseur` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT 'John Doe',
+  `console` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT 'No console',
   `prix` double DEFAULT '0',
   `nbre_joueurs_max` int DEFAULT '0',
-  `commentaires` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `commentaires` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
   `date_ajout` datetime DEFAULT CURRENT_TIMESTAMP,
   `date_modif` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   KEY `ID` (`ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=52 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=52 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Déchargement des données de la table `jeux_video`

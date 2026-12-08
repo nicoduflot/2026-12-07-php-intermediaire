@@ -39,7 +39,36 @@
                     echo multiplier(113, 42);<br />
                 </code>
                 <?php
-                
+                function multiplier($x, $y){
+                    if( !is_numeric($x) || !is_numeric($y) ){
+                        throw new Exception('Les deux valeurs doivent être numériques');
+                    }else{
+                        return $x * $y;
+                    }
+                }
+
+                try{
+                    echo multiplier(12, 20);
+                    echo multiplier('toto', 20);
+                }catch(Exception $e){
+                    echo '
+                    <div class="alert alert-warning alert dissmissible fade show" role="alert">
+                        <p>Une exception a été lancée</p>
+                        <ul>
+                            <li><b>Message</b> : '.$e->getMessage().'</li>
+                            <li><b>Code</b> : '.$e->getCode().'</li>
+                            <li><b>Fichier</b> : '.$e->getFile().'</li>
+                            <li><b>Ligne</b> : '.$e->getLine().'</li>
+                            <li><b>Trace</b> : '.$e->getTraceAsString().'</li>
+                            <li><b>Précédent</b> : '.$e->getPrevious().'</li>
+                        </ul>
+                        <p>
+                            <button type="button" class="btn btn-close" data-bs-dissmiss="alert" aria-label="Fermer"></button>
+                        </>
+                    </div>
+                    ';
+                }
+
                 ?>
                 <p>
                     Si on n'utilise pas de try-catch sur des expression lançant des Exceptions,
