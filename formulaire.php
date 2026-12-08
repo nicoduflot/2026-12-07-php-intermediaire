@@ -6,7 +6,7 @@ include './src/includes/autoload.php';
 
 use Utils\Tools;
 
-echo Tools::makeSlug('?Éléments avec une génération de pépé & de loser !');
+//echo Tools::makeSlug('?Éléments avec une génération de pépé & de loser !');
 
 /*
 Récupérer le compte créé sur la page index.php
@@ -15,20 +15,35 @@ var_dump($moncompte);
 var_dump($moncompte->getNom());
 */
 date_default_timezone_set('Europe/Paris');
-echo '<br />'.date("Y-m-d-H-i");
+//echo '<br />'.date("Y-m-d-H-i");
 /* la création de fichier est lancée */
 if( isset($_POST['createFile']) && $_POST['createFile'] === 'Envoyer' ){
-    /*
-    On va utiliser le tite pour générer le nom de fichier
-    Mais les noms de fichiers ne doivent généralement pas contenir : 
-        espace, caractères spéciaux, etc.
-    => utiliser une fonction maison pour créer un slug du titre
-    */
-
-    /* création des répéertoires s'ils n'existent pas */
-
-    /* création du fichier texte */
-    
+    if( isset($_POST['titre']) && $_POST['titre'] !== '' ){
+        /*
+        On va utiliser le titre pour générer le nom de fichier
+        Mais les noms de fichiers ne doivent généralement pas contenir : 
+            espace, caractères spéciaux, etc.
+        => utiliser une fonction maison pour créer un slug du titre
+        */
+        $slug = date('Y-m-d-H-i').'-'.Tools::makeSlug($_POST['titre']);
+        echo $slug.'<br />';
+        $filename = $slug.'.txt';
+        $pathDir = './files/wiki/'.date('Y').'/'.date('m');
+        $pathFile = $pathDir.'/'.$filename;
+        /* création des répéertoires s'ils n'existent pas */
+        if(!file_exists($pathFile)){
+            mkdir($pathDir, 0777, true);
+        }
+        /* création du fichier texte */
+        if(!$file = fopen($pathFile, 'w+b')){
+            echo 'impossible de créer le fichier '.$pathFile. '<br />';
+        }else{
+            fwrite($file, $_POST['titre'].PHP_EOL);
+            fwrite($file, $_POST['message']);
+            fclose($file);
+            header('location: ./formulaire.php');
+        }
+    }
 }
     
 

@@ -19,8 +19,8 @@ class Tools{
         $text = htmlentities($text, ENT_QUOTES, 'UTF-8');
 
         $text = 
-        /* remplacer les caractères accentué par leur équivalent sans accent */
         preg_replace(
+            /* remplacer les caractères accentué par leur équivalent sans accent */
             '/&([A-Za-z]{1,2})(grave|acute|circ|cedil|uml|lig);/',
             '$1', 
             $text                
