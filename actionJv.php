@@ -37,8 +37,6 @@ if( isset($_GET['action']) && $_GET['action'] !== '' && isset($_GET['idJV']) && 
     }
 }
 
-var_dump($_POST);
-
 /* Cas modification ou suppression ou demande non traitée */
 if( isset($_POST['modBdd']) ){
     switch($_POST['modBdd']){
@@ -78,12 +76,8 @@ if( isset($_POST['modBdd']) ){
 if($modBdd){
     $params = $_POST;
     unset($params['modBdd']);
-    $bdd = Tools::setBdd();
     $bdd->prepare($sql)->execute($params);
     header('location: ./pdo.php');
-    //prepare
-    //execute
-    //header
 }
 
 ?>

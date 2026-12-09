@@ -1,4 +1,10 @@
 <?php
+
+use App\Banque\CompteInteret;
+use App\Banque\CompteCheque;
+
+include './src/includes/autoload.php';
+
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -68,7 +74,9 @@
                     <h2>Compte Chèque</h2>
                 </header>
                 <?php
-                
+                $comptecheque = new CompteCheque('Duflot', 'Nicolas', 'LIVRET-0123456', '987654', 'RIB-987654', 'IBAN 987654 FR', CompteCheque::generateCardNumber(), CompteCheque::generatePin(), 2500, 400);
+                var_dump($comptecheque);
+                echo $comptecheque->infosCompte();
                 ?>
             </article>
             <article class="col-lg-6">
@@ -76,11 +84,13 @@
                     <h2>Compte Intéret</h2>
                 </header>
                 <?php
+                $compteInteret = new CompteInteret('Duflot', 'Nicolas', 'LIVRET-0123456', '987654', 'RIB-987654', 'IBAN 987654 FR', 2500, 0.03);
+                echo '<div class="p-2">';
+                var_dump($compteInteret);
+                echo '</div>';
+                echo $compteInteret->infosCompte();
+
                 ?>
-                <div>
-                    <?php
-                    
-                    ?>
                 </div>
             </article>
         </section>
@@ -354,7 +364,7 @@ class Voleur extends Perso{
                     </pre>
                         </code>
                         <?php
-                        
+
                         ?>
                         <h3>La classe Guerrier</h3>
                         <code>
@@ -376,7 +386,7 @@ class Guerrier extends Perso{
                     </pre>
                         </code>
                         <?php
-                        
+
                         ?>
                     </div>
                 </div>
@@ -384,7 +394,7 @@ class Guerrier extends Perso{
             <article>
                 <h3>Voleur vs Guerrier</h3>
                 <?php
-                
+
                 ?>
             </article>
         </section>
@@ -489,7 +499,7 @@ class PublicUser implements Utrain_Interface, Toto_Interface{
                     </pre>
                 </code>
                 <?php
-                
+
                 ?>
             </article>
             <article class="col-lg-6">
@@ -536,7 +546,7 @@ class InternUser implements Utrain_Interface{
                     </pre>
                 </code>
                 <?php
-                
+
                 ?>
             </article>
         </section>
@@ -568,12 +578,12 @@ class InternUser implements Utrain_Interface{
                 </p>
                 <pre>
                 <?php
-                
+
                 ?>
                 </pre>
                 <h3>Autre exemple de Factory</h3>
                 <?php
-                
+
                 ?>
             </article>
         </section>

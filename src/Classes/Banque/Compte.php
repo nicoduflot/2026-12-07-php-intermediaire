@@ -3,15 +3,15 @@
 namespace App\Banque;
 
 class Compte{
-    private string  $nom;
-    private string  $prenom;
-    private string  $numcompte;
-    private string  $numagence;
-    private string  $rib;
-    private string  $iban;
-    private float   $solde;
-    private float   $decouvert;
-    private string  $devise;
+    protected string  $nom;
+    protected string  $prenom;
+    protected string  $numcompte;
+    protected string  $numagence;
+    protected string  $rib;
+    protected string  $iban;
+    protected float   $solde;
+    protected float   $decouvert;
+    protected string  $devise;
 
     /* création du constructeur : ce qui permet de créer un objet, une instance de la classe */
     /**
@@ -275,5 +275,33 @@ class Compte{
         ';
         return true;
     }
+    /**
+     * @return string
+     */
+    public function typeCompte() : string {
+        $className = get_class($this);
+        $className = str_replace(__NAMESPACE__.'\\', '', $className);
+        return $className;
+    }
 
+    /* renvoi les informations du compte */
+    /**
+     * @return string
+     */
+    public function infosCompte() : string {
+        $ficheCompte = '';
+        $etatSolde = ($this->solde < 0)? 'débiteur':'créditeur' ;
+        $ficheCompte ='
+            <div class="my-2"><b>Type : </b>'.$this->typeCompte().'</div>
+            <div class="my-2"><b>Client : </b>'.$this->nom.' '.$this->prenom.'</div>
+            <div class="my-2"><b>N° Compte : </b>'.$this->numcompte.'</div>
+            <div class="my-2"><b>N° Agence : </b>'.$this->numagence.'</div>
+            <div class="my-2"><b>Rib : </b>'.$this->rib.'</div>
+            <div class="my-2"><b>Iban :</b>'.$this->iban.'</div>
+            <div class="my-2"><b>Compte '.$etatSolde.': </b>'.$this->solde.$this->devise.'</div>
+        ';
+        return $ficheCompte;
+    }
+
+    /* méthodes pour enregistrement en BDD */
 }
