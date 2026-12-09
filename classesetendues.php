@@ -2,6 +2,8 @@
 
 use App\Banque\CompteInteret;
 use App\Banque\CompteCheque;
+use App\Utrain\InternUser;
+use App\Utrain\PublicUser;
 use JDR\Guerrier;
 use JDR\Voleur;
 
@@ -428,7 +430,7 @@ class Guerrier extends Perso{
                     <li>une classe fille radio FM qui étends radio et qui implémente l'interface FM</li>
                     <li>une classe fille radio cassette qui étends radio et qui implémente l'interface FM et l'interface cassette</li>
                     <li>une classe fille radio cd qui étends radio et qui implémente l'interface FM et l'interface cd</li>
-                    <li>une classe fille radio cassette cd qui étends radio et qui implémente l'interface FM , linterface casset et l'interface cd</li>
+                    <li>une classe fille radio cassette cd qui étends radio et qui implémente l'interface FM , l'interface cassette et l'interface cd</li>
                 </ul>
                 <p>
                     Attention, les interfaces ne peuvent que définir que la signature d'une méthode, pas sont implémentation.
@@ -510,7 +512,10 @@ class PublicUser implements Utrain_Interface, Toto_Interface{
                     </pre>
                 </code>
                 <?php
-
+                $publicUser = new PublicUser('Nicolas Duflot');
+                var_dump($publicUser);
+                $pompierUser = new PublicUser('Mike Habbot', 'Pompier');
+                var_dump($pompierUser);
                 ?>
             </article>
             <article class="col-lg-6">
@@ -557,7 +562,10 @@ class InternUser implements Utrain_Interface{
                     </pre>
                 </code>
                 <?php
-
+                $interUser = new InternUser('John mitchell');
+                var_dump($interUser);
+                $cadreUser = new InternUser('J.R. Junior', 'Cadre');
+                var_dump($cadreUser);
                 ?>
             </article>
         </section>
