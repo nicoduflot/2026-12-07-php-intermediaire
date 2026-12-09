@@ -2,6 +2,8 @@
 
 use App\Banque\CompteInteret;
 use App\Banque\CompteCheque;
+use JDR\Guerrier;
+use JDR\Voleur;
 
 include './src/includes/autoload.php';
 
@@ -74,7 +76,7 @@ include './src/includes/autoload.php';
                     <h2>Compte Chèque</h2>
                 </header>
                 <?php
-                $comptecheque = new CompteCheque('Duflot', 'Nicolas', 'LIVRET-0123456', '987654', 'RIB-987654', 'IBAN 987654 FR', CompteCheque::generateCardNumber(), CompteCheque::generatePin(), 2500, 400);
+                $comptecheque = new CompteCheque('Duflot', 'Nicolas', 'CCP-0123456', '987654', 'RIB-987654', 'IBAN 987654 FR', '0123 4567 8901 2345', '0123', 2500, 400);
                 var_dump($comptecheque);
                 echo $comptecheque->infosCompte();
                 ?>
@@ -90,6 +92,8 @@ include './src/includes/autoload.php';
                 echo '</div>';
                 echo $compteInteret->infosCompte();
 
+                /* '0123 4567 8901 2345', '0123' */
+                echo $comptecheque->payerParCarte('0123 4567 8901 2345', '0123', 200, $compteInteret);
                 ?>
                 </div>
             </article>
@@ -394,7 +398,14 @@ class Guerrier extends Perso{
             <article>
                 <h3>Voleur vs Guerrier</h3>
                 <?php
-
+                $guerrier = new Guerrier('Conan');
+                var_dump($guerrier);
+                $voleur = new Voleur('Lupin');
+                var_dump($voleur);
+                echo $guerrier->taper($voleur);
+                echo $voleur->taper($guerrier);
+                echo $guerrier->multi($voleur);
+                echo $voleur->multi($guerrier);
                 ?>
             </article>
         </section>

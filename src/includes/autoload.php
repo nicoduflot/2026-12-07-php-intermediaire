@@ -1,9 +1,10 @@
 <?php
 /* pour réaliser un autoload, il faut créer un mapping des classes et de leur namespace */
 const ALIASES = [
-    'App'=>'Classes',
-    'App\\Banque'=>'Classes\\Banque',
-    'Utils'=>'Utils'
+    'App'           => 'Classes',
+    'App\\Banque'   => 'Classes\\Banque',
+    'Utils'         => 'Utils',
+    'JDR'           => 'Classes\\Aventure'
 ];
 
 /*
