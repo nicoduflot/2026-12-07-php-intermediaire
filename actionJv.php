@@ -44,11 +44,30 @@ if( isset($_POST['modBdd']) ){
     switch($_POST['modBdd']){
         case 'modJeu':
             echo 'modJeu';
-            $sql = '';
+            $sql = '
+                UPDATE 
+                    `jeux_video` 
+                SET 
+                    `nom` = :nom,
+                    `possesseur` = :possesseur,
+                    `console` = :console,
+                    `prix` = :prix,
+                    `nbre_joueurs_max` = :nbre_joueurs_max,
+                    `commentaires` = :commentaires,
+                    `date_modif` = now()
+                WHERE 
+                    `ID` = :ID
+                ;
+            ';
             $modBdd = true;
         break;
         case 'supJeu' :
-            $sql = '';
+            $sql = '
+                DELETE FROM 
+                    `jeux_video` 
+                WHERE 
+                    `ID` = :ID;
+            ';
             $modBdd = true;
         break;
         default:
@@ -60,6 +79,8 @@ if($modBdd){
     $params = $_POST;
     unset($params['modBdd']);
     $bdd = Tools::setBdd();
+    $bdd->prepare($sql)->execute($params);
+    header('location: ./pdo.php');
     //prepare
     //execute
     //header
@@ -135,7 +156,7 @@ if($modBdd){
                 ?>
                     <h3>Supprimer le jeu </h3>
                     <form method="post" action="./actionJV.php">
-                        <input type="hidden" name="ID" value="<?php ?>" />
+                        <input type="hidden" name="ID" value="<?= $id ?>" />
                         Êtes-vous sûr de vouloir supprimer le jeu suivant : <b><?php ?></b> ?
                         <p class="my-2">
                             <button class="btn btn-outline-danger" name="modBdd" type="submit" value="supJeu">Supprimer le jeu</button>
