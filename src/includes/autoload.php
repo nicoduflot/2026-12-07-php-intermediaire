@@ -4,6 +4,8 @@ const ALIASES = [
     'App'           => 'Classes',
     'App\\Banque'   => 'Classes\\Banque',
     'App\\Utrain'   => 'Classes\\Utrain',
+    'App\\CorpoInc'   => 'Classes\\CorpoInc',
+    'App\\Parser'   => 'Classes\\Parser',
     'Utils'         => 'Utils',
     'JDR'           => 'Classes\\Aventure'
 ];

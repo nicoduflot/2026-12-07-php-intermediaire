@@ -2,6 +2,9 @@
 
 use App\Banque\CompteInteret;
 use App\Banque\CompteCheque;
+use App\CorpoInc\UtilisateurFactory;
+use App\CorpoInc\UtilisateurStandard;
+use App\Parser\Parser_Factory;
 use App\Utrain\InternUser;
 use App\Utrain\PublicUser;
 use JDR\Guerrier;
@@ -597,12 +600,37 @@ class InternUser implements Utrain_Interface{
                 </p>
                 <pre>
                 <?php
+                $userStandard = new UtilisateurStandard('Doudou', 'Bisounours');
+                var_dump($userStandard);
+                var_dump($userStandard->getPermissions());
+                echo 'MDP OK ? '. $userStandard->verifierMotDePasse('Bisounours').'<br />';
+                echo 'MDP OK ? '. $userStandard->verifierMotDePasse('bisounours').'<br />';
 
+                $doudouUser = UtilisateurFactory::creer('standard', 'DoudouU', 'Bisounours');
+                var_dump($doudouUser);
+                var_dump($doudouUser->getPermissions());
+                echo 'MDP OK ? '. $doudouUser->verifierMotDePasse('Bisounours').'<br />';
+                echo 'MDP OK ? '. $doudouUser->verifierMotDePasse('bisounours').'<br />';
+                $doudouEditeur = UtilisateurFactory::creer('editeur', 'DoudouE', 'Bisounours');
+                var_dump($doudouEditeur);
+                var_dump($doudouEditeur->getPermissions());
+                echo 'MDP OK ? '. $doudouEditeur->verifierMotDePasse('Bisounours').'<br />';
+                echo 'MDP OK ? '. $doudouEditeur->verifierMotDePasse('bisounours').'<br />';
+                $doudouAdmin = UtilisateurFactory::creer('administrateur', 'DoudouA', 'Bisounours');
+                var_dump($doudouAdmin);
+                var_dump($doudouAdmin->getPermissions());
+                echo 'MDP OK ? '. $doudouAdmin->verifierMotDePasse('Bisounours').'<br />';
+                echo 'MDP OK ? '. $doudouAdmin->verifierMotDePasse('bisounours').'<br />';
                 ?>
                 </pre>
                 <h3>Autre exemple de Factory</h3>
                 <?php
-
+                $file = './files/batch/users.json';
+                $objectJson = Parser_Factory::getParser($file);
+                var_dump($objectJson);
+                $file = './files/batch/06-repertoire.xml';
+                $objectXml = Parser_Factory::getParser($file);
+                var_dump($objectXml);
                 ?>
             </article>
         </section>

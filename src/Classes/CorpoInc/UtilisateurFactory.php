@@ -15,3 +15,27 @@ Classes :
 
 Classes filles de utilisateur avec leurs particularités
 */
+namespace App\CorpoInc;
+
+use InvalidArgumentException;
+
+class UtilisateurFactory{
+    /**
+     * @param string $type
+     * @param string $login
+     * @param string $motdepasse
+     * @return object
+     */
+    public static function creer($type, $login, $motdepasse) : object {
+        switch(strtolower($type)){
+            case 'standard':
+                return new UtilisateurStandard($login, $motdepasse);
+            case 'editeur':
+                return new Editeur($login, $motdepasse);
+            case 'administrateur':
+                return new Administrateur($login, $motdepasse);
+            default:
+                throw new InvalidArgumentException('Type d\'utilisateur non reconnu : '.$type.'<br />');
+        }
+    }
+}
