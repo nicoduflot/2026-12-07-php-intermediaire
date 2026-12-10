@@ -5,16 +5,8 @@ namespace Utils;
 use PDO;
 use PDOException;
 
-class Tools{
-    /* attributs de la class statique */
-    public const PI = 3.1415926535898;
+class Tools implements Config_interface{
     
-    /* Constante de congfiguration de la BDD */
-    public const DBHOST = 'localhost';
-    public const DBNAME = '2026-12-07-php-intermediaire';
-    public const DBUSER = 'root';
-    public const DBPSWD = '';
-
     /* méthodes statiques de la classe */
     public static function circo(float $rayon) : float {
         return (2 * $rayon) * self::PI;
@@ -99,4 +91,32 @@ class Tools{
         }
         return $bdd;
     }
+
+    /**
+     * Permet toutes les requête en BDD mais ne récupère pas l'id du dernier élément enregistré
+     * @param string $sql - requête SQL utilisée en Bindparam si besoin est.
+     * @param array $params - tableau des paramètres liés si on utilise une requête préparée.
+     * @return mixed
+     */
+    public static function queryBDD($sql, $params =  []) : mixed {
+        $bdd = self::setBdd();
+        $req = $bdd->prepare($sql);
+        $req->execute($params);
+        return $req;
+    }
+    
+    /**
+     * A utiliser pour faire une requête d'insertion afin de récupérer l'ID de l'élément enregistré
+     * @param string $sql - requête SQL utilisée en Bindparam si besoin est.
+     * @param array $params - tableau des paramètres liés si on utilise une requête préparée.
+     * @return mixed
+     */
+    public static function insertBDD($sql, $params =  []) : mixed {
+        $bdd = self::setBdd();
+        $req = $bdd->prepare($sql);
+        $req->execute($params);
+        return $bdd->lastInsertId();
+    }
+
+
 }

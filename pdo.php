@@ -57,8 +57,8 @@ include './src/includes/autoload.php';
                 </code>
                 <h3>Tester la connexion</h3>
                 <?php
+                /*
                 try{
-                    /* 2026-12-07-php-intermediaire */
                     $bdd = new PDO(
                         'mysql:localhost;dbname=2026-12-07-php-intermediaire;charset=UTF8',
                         'root',
@@ -72,13 +72,17 @@ include './src/includes/autoload.php';
                         Erreur de connexion : '.$e->getMessage().'
                     </p>';
                 }
+                */
                 ?>
                 <p>
                     On automatise avec la classe statique Tools la connexion à la BDD
                 </p>
                 <?php
+                /*
                 $bdd = Tools::setBdd();
                 var_dump($bdd);
+                */
+                var_dump(Tools::setBdd());
                 ?>
             </article>
             <article class="col-md-6">
@@ -92,7 +96,8 @@ include './src/includes/autoload.php';
                     $response = $bdd->query("SELECT * FROM `jeux_video`");
                 </code>
                 <?php
-                $response = $bdd->query('SELECT * FROM `jeux_video`');
+                //$response = $bdd->query('SELECT * FROM `jeux_video`');
+                $response = Tools::queryBDD('SELECT * FROM `jeux_video`');
                 var_dump($response);
                 var_dump($response->queryString);
                 ?>
@@ -170,7 +175,8 @@ include './src/includes/autoload.php';
                 </p>
                 <?php
                 /*  lancer la requête suivante SELECT * FROM `Jeux_video` ORDER BY `ID` DESC */
-                $response = $bdd->query('SELECT * FROM `jeux_video` ORDER BY `ID` DESC;');
+                //$response = $bdd->query('SELECT * FROM `jeux_video` ORDER BY `ID` DESC;');
+                $response = Tools::queryBDD('SELECT * FROM `jeux_video` ORDER BY `ID` DESC;');
                 ?>
                 <div class="table-responsive" style="height: 300px;">
                     <table class="table table-dark table-striped">
@@ -227,7 +233,7 @@ include './src/includes/autoload.php';
                 <?php
                 /* Lier par clef dans la requête */
                 $sql = 'SELECT * FROM `jeux_video` WHERE `ID` = :id;';
-                $response = $bdd->prepare($sql);
+                $response = Tools::setBdd()->prepare($sql);
                 $idJeu = 1;
                 $response->bindParam(':id', $idJeu, PDO::PARAM_INT);
                 $response->execute();
@@ -243,7 +249,7 @@ include './src/includes/autoload.php';
                 $response->closeCursor();
                 /* Lier par ordre dans la requête */
                 $sql = 'SELECT * FROM `jeux_video` WHERE `ID` = ? AND `possesseur` = ?;';
-                $response = $bdd->prepare($sql);
+                $response = Tools::setBdd()->prepare($sql);
                 $idJeu = 1;
                 $possesseur = 'Florent';
                 $response->bindParam(1, $idJeu, PDO::PARAM_INT);
@@ -261,7 +267,7 @@ include './src/includes/autoload.php';
                 $response->closeCursor();
                 /* lier par clef dans la requête avec plusieurs paramètres dans execute */
                 $sql = 'SELECT * FROM `jeux_video` WHERE `ID` = :id AND `possesseur` = :possesseur;';
-                $response = $bdd->prepare($sql);
+                $response = Tools::setBdd()->prepare($sql);
                 $response->execute(['id'=> 1, 'possesseur'=> 'Florent']);
                 ?>
                 <div class="table-responsive">
@@ -330,8 +336,9 @@ include './src/includes/autoload.php';
                 $sql = 'SELECT * FROM `jeux_video` '.$conditions.' ORDER BY `nom`;';
                 var_dump($sql);
                 echo '<br />';
-                $response = $bdd->prepare($sql);
-                $response->execute($tabFields);
+                /*$response = $bdd->prepare($sql);
+                $response->execute($tabFields);*/
+                $response = Tools::queryBDD($sql, $tabFields);
                 ?>
                 <div class="table-responsive" style="height: 300px;">
                     <table class="table table-dark table-striped">
@@ -426,8 +433,9 @@ include './src/includes/autoload.php';
 
                     $sql = 'INSERT INTO `jeux_video` '.$keys.' VALUES '.$values. ' ;';
                     /* var_dump($sql); */
-                    $req = $bdd->prepare($sql);
-                    $req->execute($params) or die(var_dump($bdd->errorInfo()));
+                    /*$req = $bdd->prepare($sql);
+                    $req->execute($params) or die(var_dump($bdd->errorInfo()));*/
+                    Tools::insertBDD($sql, $params);
                     ?>
                     <script>
                         document.location.href= './pdo.php';
