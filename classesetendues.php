@@ -96,7 +96,7 @@ include './src/includes/autoload.php';
                 var_dump($compteInteret);
                 echo '</div>';
                 echo $compteInteret->infosCompte();
-
+                
                 /* '0123 4567 8901 2345', '0123' */
                 echo $comptecheque->payerParCarte('0123 4567 8901 2345', '0123', 200, $compteInteret);
                 ?>

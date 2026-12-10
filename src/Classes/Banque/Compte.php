@@ -2,16 +2,20 @@
 
 namespace App\Banque;
 
+use Utils\Tools;
+
 class Compte{
-    protected string  $nom;
-    protected string  $prenom;
-    protected string  $numcompte;
-    protected string  $numagence;
-    protected string  $rib;
-    protected string  $iban;
-    protected float   $solde;
-    protected float   $decouvert;
-    protected string  $devise;
+    protected string    $nom;
+    protected string    $prenom;
+    protected string    $numcompte;
+    protected string    $numagence;
+    protected string    $rib;
+    protected string    $iban;
+    protected float     $solde;
+    protected float     $decouvert;
+    protected string    $devise;
+    protected           $id;
+    protected array     $params;
 
     /* création du constructeur : ce qui permet de créer un objet, une instance de la classe */
     /**
@@ -46,6 +50,8 @@ class Compte{
         $this->solde = $solde;
         $this->decouvert = $decouvert;
         $this->devise = $devise;
+        $this->id = null;
+        $this->params = $this->getparams();
     }
 
     /* php getters (assesseurs) et setters (mutateurs) */
@@ -304,4 +310,73 @@ class Compte{
     }
 
     /* méthodes pour enregistrement en BDD */
+    public function getparams() : array {
+        $this->params = [
+            'typecompte' => $this->typeCompte(),
+            'nom' =>$this->nom,
+            'prenom' =>$this->prenom,
+            'numcompte' =>$this->numcompte,
+            'numagence' =>$this->numagence,
+            'rib' =>$this->rib,
+            'iban' =>$this->iban,
+            'solde' =>$this->solde,
+            'decouvert' =>$this->decouvert,
+            'devise' =>$this->devise
+        ];
+        return $this->params;
+    }
+
+    public function insertCompte() : int {
+        /*$params = $this->getparams();*/
+        $sql = '
+            INSERT INTO `compte` (
+                `typecompte`,
+                `nom`,
+                `prenom`,
+                `numcompte`,
+                `numagence`,
+                `rib`,
+                `iban`,
+                `solde`,
+                `decouvert`,
+                `devise`
+            ) VALUES (
+                :typecompte,
+                :nom,
+                :prenom,
+                :numcompte,
+                :numagence,
+                :rib,
+                :iban,
+                :solde,
+                :decouvert,
+                :devise
+            );
+        ';
+        $this->id = Tools::insertBDD($sql, $this->params);
+        return $this->id;
+    }
+
+    public function updateCompte() : bool {
+        $this->params['id'] = $this->id;
+        $sql = '
+            UPDATE `compte` 
+            SET 
+                `typecompte` = :typecompte,
+                `nom` = :nom,
+                `prenom` = :prenom,
+                `numcompte` = :numcompte,
+                `numagence` = :numagence,
+                `rib` = :rib,
+                `iban` = :iban,
+                `solde` = :solde,
+                `decouvert` = :decouvert,
+                `devise` = :devise
+            WHERE 
+                `ID` = :id
+        ';
+        Tools::queryBDD($sql, $this->params);
+        return true;
+    }
+
 }

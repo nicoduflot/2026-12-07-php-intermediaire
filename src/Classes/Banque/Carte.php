@@ -2,6 +2,8 @@
 
 namespace App\Banque;
 
+use Utils\Tools;
+
 class Carte{
     private string $numcarte;
     private string $codepin;
@@ -56,4 +58,12 @@ class Carte{
 
         return $this;
     }
+
+    /* Méthode d'insertion de carte en BDD */
+    public function insertCard() : int {
+        $sql = 'INSERT INTO `carte` ( `cardnumber`, `codepin` ) VALUE (:cardnumber, :codepin); ';
+        $params = [ 'cardnumber' => $this->numcarte, 'codepin' => $this->codepin ];
+        return Tools::insertBDD($sql, $params);
+    }
+
 }

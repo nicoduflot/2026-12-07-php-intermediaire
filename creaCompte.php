@@ -1,5 +1,11 @@
 <?php
 
+use App\Banque\CompteCheque;
+use App\Banque\CompteInteret;
+
+session_start();
+
+include './src/includes/autoload.php';
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -28,22 +34,64 @@
                 </header>
                 <?php
                 /* on a bien un type de compte créé par le formulaire */
-                
+                if( isset($_POST['type']) ){
                     /* selon le type de compte */
-                    
-                    ?>
+                    $typecompte = $_POST['type'];
+                    $nom = $_POST['nom'];
+                    $prenom = $_POST['prenom'];
+                    $date = new DateTimeImmutable();
+                    $numcompte = $date->format('Y-m-d').'-'.time();
+                    $numagence = $_POST['numagence'];
+                    $rib = 'RIB ' . $numagence . ' - ' . $numcompte;
+                    $iban = 'IBAN ' . $numagence . ' - ' . $numcompte . ' FR';
+                    $solde = $_POST['solde'];
+                    $decouvert = ( isset($_POST['decouvert']) )? $_POST['decouvert']: 0 ;
+                    $devise = '€';
+                    switch($typecompte){
+                        case 'CompteCheque':
+                            $compte = new CompteCheque(
+                                $nom,
+                                $prenom,
+                                $numcompte,
+                                $numagence,
+                                $rib,
+                                $iban,
+                                $_POST['numcarte'],
+                                $_POST['codepin'],
+                                $solde, 
+                                $decouvert,
+                                $devise
+                            );
+                            break;
+                            case 'CompteInteret':
+                                $compte = new CompteInteret(
+                                    $nom,
+                                    $prenom,
+                                    $numcompte,
+                                    $numagence,
+                                    $rib,
+                                    $iban,
+                                    $solde, 
+                                    $_POST['taux'],
+                                    $decouvert,
+                                    $devise
+                                    );
+                                    break;
+                                    }
+                                    ?>
                     <h3>Le compte suivant a été enregistré : </h3>
-                        <?php
-                        
-                        ?>
+                    <?php
+                    echo $compte->infosCompte();
+                    $compte->insertCompte();
+                    ?>
                     <p>
                         <a href="./classesetpdo.php"><button class="btn btn-outline-secondary btn-small" type="button">Retour à la page des comptes</button></a>
                     </p>
                     <?php
                 /* sinon */
-                
+                }else{
                     /* on récupère le type de compte ou c'est null */
-                    
+                    $typecompte = (isset($_GET['typecompte']))? $_GET['typecompte']: null;
                     ?>
                     <form method="post">
                         <fieldset class="form-control my-2">
@@ -81,56 +129,45 @@
                                     <label for="type">Type compte</label>
                                 </div>
                                 <div class="col-lg-6">
-                                    <input type="hidden" name="type" id="type" value="<?php ?>" readonly />
+                                    <input type="text" name="type" id="type" value="<?= $typecompte ?>" readonly />
                                     <?php ?>
                                 </div>
                             </div>
                             <?php
                             /* selon le type de compte */
-                            
-                                    /* un compte */
-                                    
-                                    ?>
-                                    <div class="row my-2">
-                                        <div class="col-lg-6">
-                                            <label for="numcarte">Découvert autorisé</label>
-                                        </div>
-                                        <div class="col-lg-6">
-                                            <input type="text" class="form-control" name="decouvert" id="decouvert" value="0" />
-                                        </div>
+                            switch($typecompte)
+                            {        
+                                /* un compte chèque */
+                                case "CompteCheque":
+                                ?>
+                                <div class="row my-2">
+                                    <div class="col-lg-6">
+                                        <label for="numcarte">Découvert autorisé</label>
                                     </div>
-                                    <?php
-                                    
-                                    /* un compte chèque */
-                                    
-                                    ?>
-                                    <div class="row my-2">
-                                        <div class="col-lg-6">
-                                            <label for="numcarte">Découvert autorisé</label>
-                                        </div>
-                                        <div class="col-lg-6">
-                                            <input type="text" class="form-control" name="decouvert" id="decouvert" value="0" />
-                                        </div>
+                                    <div class="col-lg-6">
+                                        <input type="text" class="form-control" name="decouvert" id="decouvert" value="0" />
                                     </div>
-                                    <div class="row my-2">
-                                        <div class="col-lg-6">
-                                            <label for="numcarte">Numéro de carte</label>
-                                        </div>
-                                        <div class="col-lg-6">
-                                            <input type="text" readonly class="form-control" name="numcarte" id="numcarte" value="<?php ?>" />
-                                        </div>
+                                </div>
+                                <div class="row my-2">
+                                    <div class="col-lg-6">
+                                        <label for="numcarte">Numéro de carte</label>
                                     </div>
-                                    <div class="row my-2">
-                                        <div class="col-lg-6">
-                                            <label for="codepin">Code secret</label>
-                                        </div>
-                                        <div class="col-lg-6">
-                                            <input type="text" readonly class="form-control" name="codepin" id="codepin" value="<?php ?>" />
-                                        </div>
+                                    <div class="col-lg-6">
+                                        <input type="text" readonly class="form-control" name="numcarte" id="numcarte" value="<?= CompteCheque::generateCardNumber() ?>" />
                                     </div>
+                                </div>
+                                <div class="row my-2">
+                                    <div class="col-lg-6">
+                                        <label for="codepin">Code secret</label>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <input type="text" readonly class="form-control" name="codepin" id="codepin" value="<?= CompteCheque::generatePin() ?>" />
+                                    </div>
+                                </div>
                                 <?php
-                                
+                                break;
                                 /* un compte intéret */
+                                case "CompteInteret":
                                     ?>
                                     <div class="row my-2">
                                         <div class="col-lg-6">
@@ -146,13 +183,15 @@
                                         </div>
                                     </div>
                                     <?php
-
+                                break;
+                                /* si le type de compte n'existe pas, redirection */
+                                default:
                                     ?>
                                     <script>
-                                        //document.location.href = './classesetpdo.php';
+                                        document.location.href = './classesetpdo.php';
                                     </script>
                                     <?php
-                            
+                            }
                             ?>
                             <div class="row my-2">
                                 <div class="col-lg-6">
@@ -174,7 +213,7 @@
                         </p>
                     </form>
                 <?php
-                
+                }
                 ?>
             </article>
 

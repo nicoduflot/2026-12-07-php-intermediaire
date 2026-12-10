@@ -1,5 +1,7 @@
 <?php
+session_start();
 
+include './src/includes/autoload.php';
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -31,58 +33,9 @@
                     Intégrer dans les classes Compte (et les enfants) des méthodes pour enregistrer ou modifier voir supprimer des comptes.
                 </p>
                 <ul>
-                    <li><a href="./creaCompte.php?typecompte=Compte">Un compte</a></li>
                     <li><a href="./creaCompte.php?typecompte=CompteCheque">Un compte chèque</a></li>
                     <li><a href="./creaCompte.php?typecompte=CompteInteret">Un compte intérêt</a></li>
                 </ul>
-            </article>
-            <article>
-                <header>
-                    <h2>Les Comptes enregistrés</h2>
-                </header>
-                <?php
-                
-                ?>
-                <div class="table-responsive">
-                    <table class="table table-dark table-striped">
-                        <thead>
-                            <tr>
-                                <th>Nom</th>
-                                <th>Prénom</th>
-                                <th>Numéro de compte</th>
-                                <th>Numéro d'agence</th>
-                                <th>RIB</th>
-                                <th>IBAN</th>
-                                <th>Solde</th>
-                                <th>Découvert autorisé</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <?php
-                            /* on boucle sur les enregistrements reçus */
-                            
-                            ?>
-                                <tr>
-                                    <td><?php ?></td>
-                                    <td><?php ?></td>
-                                    <td><?php ?></td>
-                                    <td><?php ?></td>
-                                    <td><?php ?></td>
-                                    <td><?php ?></td>
-                                    <td><?php ?></td>
-                                    <td><?php ?></td>
-                                    <td>
-                                        <a href="./gestionCompte.php?action=show&id=<?php  ?>" title="Voir le compte"><button class="btn btn-primary btn-small"><i class="bi bi-card-text"></i></button></a>
-                                    </td>
-                                </tr>
-                            <?php
-                            
-                            ?>
-                        </tbody>
-                    </table>
-                </div>
-
             </article>
             <article>
                 <header>

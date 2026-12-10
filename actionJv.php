@@ -16,8 +16,9 @@ if( isset($_GET['action']) && $_GET['action'] !== '' && isset($_GET['idJV']) && 
     /* on récupère les informations du jeu */
     $sql = 'SELECT * FROM `jeux_video` WHERE `ID` = :id ';
     $params = ['id' => $idJV];
-    $req = $bdd->prepare($sql);
-    $req->execute($params);
+    /*$req = $bdd->prepare($sql);
+    $req->execute($params);*/
+    $req = Tools::queryBDD($sql, $params);
     if(!$infosJeu = $req->fetch(PDO::FETCH_ASSOC)){
         $nom = '';
         $possesseur = '';
@@ -76,7 +77,8 @@ if( isset($_POST['modBdd']) ){
 if($modBdd){
     $params = $_POST;
     unset($params['modBdd']);
-    $bdd->prepare($sql)->execute($params);
+    /*$bdd->prepare($sql)->execute($params);*/
+    Tools::queryBDD($sql, $params);
     header('location: ./pdo.php');
 }
 

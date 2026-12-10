@@ -3,11 +3,13 @@
 namespace App\Banque;
 
 use App\Banque\Carte;
+use Utils\Tools;
 
 class CompteCheque extends Compte
 {
     /* Attribut(d) propre(s) à CompteCheque */
-    private object $carte;
+    private object  $carte;
+    private int     $cardid;
     /**
      * @param string $nom - nom du détenteur
      * @param string $prenom - prénom du détenteur
@@ -86,4 +88,21 @@ class CompteCheque extends Compte
         $ficheCompte .= '<div class="my-2"><b>Carte : </b>' . $this->getCarte()->getNumCarte() . '</div>';
         return $ficheCompte;
     }
+
+    /* Méthode d'insertion */
+
+    public function insertCompte() : int {
+        $this->cardid = $this->carte->insertCard();
+        $this->id = parent::insertCompte();
+        $sql = '
+            UPDATE `compte` 
+            SET 
+                `cardid` = :cardid 
+            WHERE 
+                `ID` = :id
+        ';
+        Tools::queryBDD($sql, ['cardid' => $this->cardid, 'id' => $this->id ]);
+        return $this->id;
+    }
+
 }

@@ -70,4 +70,19 @@ class CompteInteret extends Compte{
         $ficheCompte .= '<div class="my-2"><b>Taux d\'intéret : </b>'.($this->taux*100).'</div>';
         return $ficheCompte;
     }
+
+    /* Méthode d'insertion */
+
+    public function insertCompte() : int {
+        $this->id = parent::insertCompte();
+        $sql = '
+            UPDATE `compte` 
+            SET 
+                `taux` = :taux 
+            WHERE 
+                `ID` = :id
+        ';
+        Tools::queryBDD($sql, ['taux' => $this->taux, 'id' => $this->id ]);
+        return $this->id;
+    }
 }
