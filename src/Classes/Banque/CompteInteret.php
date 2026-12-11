@@ -71,6 +71,13 @@ class CompteInteret extends Compte{
         return $ficheCompte;
     }
 
+    public function getparams() : array
+    {
+        $this->params = parent::getparams();
+        $this->params['taux'] = $this->taux;
+        return $this->params;
+    }
+
     /* Méthode d'insertion */
 
     public function insertCompte() : int {

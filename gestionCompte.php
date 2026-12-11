@@ -37,15 +37,23 @@ include './src/includes/autoload.php';
                 </header>
                 <?php
                 /* on arrive d'un formulaire de modification ou de suppression */
-                
+                if( isset($_POST['action']) && $_POST['action'] === 'edit'){
                     /* modification */
-                    
+                    $compte = unserialize($_SESSION['compte']);
+                    var_dump($compte);
+                    $compte->setNom($_POST['nom']);
+                    $compte->setPrenom($_POST['prenom']);
+                    $compte->setNumagence($_POST['numagence']);
+                    $compte->setSolde($_POST['solde']);
+                    ($compte->typeCompte() === 'CompteCheque')? $compte->setDecouvert($_POST['decouvert']) : $compte->setTaux($_POST['taux']) ;
+                    $compte->getParams();
+                    var_dump($compte);
                     ?>
                     <script>
                         //document.location.href = './classesetpdo.php';
                     </script>
                     <?php
-                
+                }
                 /* suppression */
                 
                 /* on viens du bouton "afficher compte" */
@@ -69,7 +77,7 @@ include './src/includes/autoload.php';
                             $req = Tools::queryBDD($sql, $params);
                             $data = $req->fetch(PDO::FETCH_ASSOC);
                             $compte = Compte_Factory::creerCompte($data['typecompte'], $data);
-                            var_dump($compte);
+                            $compte->setId($id);
                             ?>
                             <table class="table">
                                 <thead>
@@ -81,9 +89,9 @@ include './src/includes/autoload.php';
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td><?php ?></td>
-                                        <td><?php  ?></td>
-                                        <td colspan="2"><?php ?></td>
+                                        <td><?=  $compte->getNom() ?></td>
+                                        <td><?= $compte->getPrenom()  ?></td>
+                                        <td colspan="2"><?= $compte->getNumcompte() ?></td>
                                     </tr>
                                     <tr>
                                         <th>Numéro d'agence</th>
@@ -92,37 +100,40 @@ include './src/includes/autoload.php';
                                         <th>Solde</th>
                                     </tr>
                                     <tr>
-                                        <td><?php ?></td>
-                                        <td><?php ?></td>
-                                        <td><?php ?></td>
-                                        <td><?php ?></td>
+                                        <td><?= $compte->getNumagence() ?></td>
+                                        <td><?= $compte->getRib() ?></td>
+                                        <td><?= $compte->getIban() ?></td>
+                                        <td><?= $compte->getSolde() ?></td>
                                     </tr>
                                     <?php
                                     /* si compte chèque */
-                                    
-                                    ?>
-                                    <tr>
-                                        <th colspan="2">Numéro de carte</th>
-                                        <th colspan="2">Code Pin</th>
-                                    </tr>
-                                    <tr>
-                                        <td colspan="2"><?php ?></td>
-                                        <td colspan="2"><?php ?></td>
-                                    </tr>
-                                    <?php
-                                    
+                                    if( $data['typecompte'] === 'CompteCheque' ){
+                                        $compte->setCardid($data['cardid']);
+                                        ?>
+                                        <tr>
+                                            <th colspan="2">Numéro de carte</th>
+                                            <th colspan="2">Code Pin</th>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2"><?= $compte->getCarte()->getNumCarte() ?></td>
+                                            <td colspan="2"><?= $compte->getCarte()->getCodepin() ?></td>
+                                        </tr>
+                                        <?php
+                                    }
                                     /* si compte intéret */
-                                    
-                                    ?>
-                                    <tr>
-                                        <th>Taux d'intérêt</th>
-                                    </tr>
-                                    <tr>
-                                        <td><?php ?></td>
-                                    </tr>
-                                    <?php
-                                    
+                                    if( $data['typecompte'] === 'CompteInteret' ){
+                                        ?>
+                                        <tr>
+                                            <th>Taux d'intérêt</th>
+                                        </tr>
+                                        <tr>
+                                            <td><?= $compte->getTaux() ?></td>
+                                        </tr>
+                                        <?php
+                                    }
                                     /* fin compte intérêt */
+                                    /* On serialize le compte en session */
+                                    $_SESSION['compte'] = serialize($compte);
                                     ?>
                                 </tbody>
                             </table>
@@ -130,13 +141,13 @@ include './src/includes/autoload.php';
                         break;
                         /* Modification du compte */
                         case 'edit':
+                                $compte = unserialize($_SESSION['compte']);
                                 /*var_dump($compte);*/
-                               
                                 ?>
                                 <form method="post" action="./gestionCompte.php">
-                                    <input type="hidden" name="id" id="id" value="<?php ?>" />
+                                    <input type="hidden" name="id" id="id" value="<?= $compte->getId(); ?>" />
                                     <input type="hidden" name="action" id="action" value="edit" />
-                                    <input type="hidden" name="devise" id="devise" value="<?php ?>" />
+                                    <input type="hidden" name="devise" id="devise" value="<?= $compte->getDevise() ?>" />
                                     <fieldset class="form-control my-2">
                                         <legend>
                                             Détenteur du compte
@@ -144,11 +155,11 @@ include './src/includes/autoload.php';
                                         <div class="row my-2">
                                             <div class="col-lg-6">
                                                 <label for="nom">Nom</label>
-                                                <input type="text" class="form-control" name="nom" id="nom" value="<?php ?>" />
+                                                <input type="text" class="form-control" name="nom" id="nom" value="<?= $compte->getNom() ?>" />
                                             </div>
                                             <div class="col-lg-6">
                                                 <label for="prenom">Prénom</label>
-                                                <input type="text" class="form-control" name="prenom" id="nom" value="<?php ?>" />
+                                                <input type="text" class="form-control" name="prenom" id="nom" value="<?= $compte->getPrenom() ?>" />
                                             </div>
                                         </div>
                                     </fieldset>
@@ -159,7 +170,7 @@ include './src/includes/autoload.php';
                                                 <label for="numagence">Numéro d'agence</label>
                                             </div>
                                             <div class="col-lg-6">
-                                                <input type="text" class="form-control" name="numagence" id="numagence" value="<?php ?>" />
+                                                <input type="text" class="form-control" name="numagence" id="numagence" value="<?= $compte->getNumAgence() ?>" />
                                             </div>
                                         </div>
                                     </fieldset>
@@ -172,7 +183,7 @@ include './src/includes/autoload.php';
                                                 <label for="type">Type de compte</label>
                                             </div>
                                             <div class="col-lg-6">
-                                                <input class="form-control my-2" type="text" name="type" id="type" value="<?php ?>" readonly />
+                                                <input class="form-control my-2" type="text" name="type" id="type" value="<?= $compte->typeCompte() ?>" readonly />
                                             </div>
                                         </div>
                                         <div class="row my-2">
@@ -180,7 +191,7 @@ include './src/includes/autoload.php';
                                                 <label for="numcompte">Numéro de compte</label>
                                             </div>
                                             <div class="col-lg-6">
-                                                <input class="form-control my-2" type="text" name="numcompte" id="numcompte" value="<?php ?>" readonly />
+                                                <input class="form-control my-2" type="text" name="numcompte" id="numcompte" value="<?= $compte->getNumcompte() ?>" readonly />
                                             </div>
                                         </div>
                                         <div class="row my-2">
@@ -188,7 +199,7 @@ include './src/includes/autoload.php';
                                                 <label for="rib">RIB</label>
                                             </div>
                                             <div class="col-lg-6">
-                                                <input class="form-control my-2" type="text" name="rib" id="rib" value="<?php ?>" readonly />
+                                                <input class="form-control my-2" type="text" name="rib" id="rib" value="<?= $compte->getRib() ?>" readonly />
                                             </div>
                                         </div>
                                         <div class="row my-2">
@@ -196,47 +207,42 @@ include './src/includes/autoload.php';
                                                 <label for="iban">IBAN</label>
                                             </div>
                                             <div class="col-lg-6">
-                                                <input class="form-control my-2" type="iban" name="iban" id="type" value="<?php ?>" readonly />
+                                                <input class="form-control my-2" type="iban" name="iban" id="type" value="<?= $compte->getIban() ?>" readonly />
                                             </div>
                                         </div>
                                         <?php
-                                        /* autorisation découvert si le compte n'est pas un compte intérêt */
-                                        
-                                            ?>
+                                        /* compte chèque */
+                                        if($compte->typeCompte() === 'CompteCheque'){
+                                        ?>
                                             <div class="row my-2">
                                                 <div class="col-lg-6">
                                                     <label for="decouvert">Découvert</label>
                                                 </div>
                                                 <div class="col-lg-6">
-                                                    <input type="number" class="form-control" name="decouvert" id="decouvert" value="<?php ?>" />
+                                                    <input type="number" class="form-control" name="decouvert" id="decouvert" value="<?= $compte->getDecouvert() ?>" />
                                                 </div>
                                             </div>
-                                            <?php
-                                        
-                                        /* compte chèque */
-                                        
-                                        ?>
-                                        <div class="row my-2">
-                                            <div class="col-lg-6">
-                                                <label for="numcarte">Numéro de carte</label>
+                                            <div class="row my-2">
+                                                <div class="col-lg-6">
+                                                    <label for="numcarte">Numéro de carte</label>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <input type="text" readonly class="form-control" name="numcarte" id="numcarte" value="<?= $compte->getCarte()->getNumCarte() ?>" />
+                                                </div>
                                             </div>
-                                            <div class="col-lg-6">
-                                                <input type="text" readonly class="form-control" name="numcarte" id="numcarte" value="<?php ?>" />
+                                            <div class="row my-2">
+                                                <div class="col-lg-6">
+                                                    <label for="codepin">Code secret</label>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <input type="text" readonly class="form-control" name="codepin" id="codepin" value="<?= $compte->getCarte()->getCodepin() ?>" />
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div class="row my-2">
-                                            <div class="col-lg-6">
-                                                <label for="codepin">Code secret</label>
-                                            </div>
-                                            <div class="col-lg-6">
-                                                <input type="text" readonly class="form-control" name="codepin" id="codepin" value="<?php ?>" />
-                                            </div>
-                                        </div>
                                         <?php
-                                        
+                                        }
                                         /* fin compte chèque */
                                         /* compte intérêt */
-                                        
+                                        if($compte->typeCompte() === 'CompteInteret'){
                                         ?>
                                         <div class="row my-2">
                                             <div class="col-lg-6">
@@ -244,14 +250,14 @@ include './src/includes/autoload.php';
                                             </div>
                                             <div class="col-lg-6">
                                                 <select class="form-select" name="taux" id="taux">
-                                                    <option <?php ?> value="0.015">1.5%</option>
-                                                    <option <?php ?> value="0.03">3%</option>
-                                                    <option <?php ?> value="0.05">5%</option>
+                                                    <option <?= ($compte->getTaux() === 0.015)? 'selected' : '' ?> value="0.015">1.5 %</option>
+                                                    <option <?= ($compte->getTaux() === 0.030)? 'selected' : '' ?> value="0.030">3.0 %</option>
+                                                    <option <?= ($compte->getTaux() === 0.050)? 'selected' : '' ?> value="0.050">5.0 %</option>
                                                 </select>
                                             </div>
                                         </div>
                                         <?php
-                                        
+                                        }
                                         /* fin compte intérêt */
 
                                         ?>
@@ -260,7 +266,7 @@ include './src/includes/autoload.php';
                                                 <label for="solde">Solde</label>
                                             </div>
                                             <div class="col-lg-6">
-                                                <input type="number" class="form-control" name="solde" id="solde" value="<?php ?>" />
+                                                <input type="number" class="form-control" name="solde" id="solde" value="<?= $compte->getSolde() ?>" />
                                             </div>
                                         </div>
                                     </fieldset>

@@ -57,6 +57,26 @@ class Compte{
     /* php getters (assesseurs) et setters (mutateurs) */
 
     /**
+     * Get the value of id
+     */ 
+    public function getId()
+    {
+        return $this->id;
+    }
+
+    /**
+     * Set the value of id
+     * @param int $id
+     * @return  self
+     */ 
+    public function setId($id)
+    {
+        $this->id = $id;
+
+        return $this;
+    }
+
+    /**
      * Get the value of nom
      */ 
     public function getNom()
@@ -378,5 +398,4 @@ class Compte{
         Tools::queryBDD($sql, $this->params);
         return true;
     }
-
 }

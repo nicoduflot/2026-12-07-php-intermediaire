@@ -37,6 +37,18 @@ class CompteCheque extends Compte
         return $this->carte;
     }
 
+    /**
+     * Set the value of cardid
+     * @param int $cardid
+     * @return  self
+     */ 
+    public function setCardid($cardid)
+    {
+        $this->cardid = $cardid;
+
+        return $this;
+    }
+
     /* Méthode(s) propre(s) à CompteCheque */
     public static function generatePin(): string
     {
@@ -104,5 +116,4 @@ class CompteCheque extends Compte
         Tools::queryBDD($sql, ['cardid' => $this->cardid, 'id' => $this->id ]);
         return $this->id;
     }
-
 }
