@@ -51,7 +51,7 @@ class Compte{
         $this->decouvert = $decouvert;
         $this->devise = $devise;
         $this->id = null;
-        $this->params = $this->getparams();
+        $this->params = [];
     }
 
     /* php getters (assesseurs) et setters (mutateurs) */
@@ -347,7 +347,6 @@ class Compte{
     }
 
     public function insertCompte() : int {
-        /*$params = $this->getparams();*/
         $sql = '
             INSERT INTO `compte` (
                 `typecompte`,
@@ -373,7 +372,7 @@ class Compte{
                 :devise
             );
         ';
-        $this->id = Tools::insertBDD($sql, $this->params);
+        $this->id = Tools::insertBDD($sql, $this->getparams());
         return $this->id;
     }
 
@@ -396,6 +395,15 @@ class Compte{
                 `ID` = :id
         ';
         Tools::queryBDD($sql, $this->params);
+        return true;
+    }
+
+    public function deleteCompte(): bool{
+        $sql = '
+            DELETE FROM `compte` 
+            WHERE `id` = :id;
+        ';
+        Tools::queryBDD($sql, ['id' => $this->id]);
         return true;
     }
 }

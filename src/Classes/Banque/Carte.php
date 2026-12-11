@@ -66,4 +66,14 @@ class Carte{
         return Tools::insertBDD($sql, $params);
     }
 
+    /**
+     * @param int $id
+     * @return bool
+     */
+    public function deleteCarte($id) {
+        $sql = 'DELETE FROM `carte` WHERE `id` = :id;';
+        Tools::queryBDD($sql, ['id' => $id]);
+        return true;
+    }
+
 }

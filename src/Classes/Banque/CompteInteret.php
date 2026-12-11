@@ -74,7 +74,7 @@ class CompteInteret extends Compte{
     public function getparams() : array
     {
         $this->params = parent::getparams();
-        $this->params['taux'] = $this->taux;
+        
         return $this->params;
     }
 
@@ -82,6 +82,15 @@ class CompteInteret extends Compte{
 
     public function insertCompte() : int {
         $this->id = parent::insertCompte();
+        $this->updateCompte();
+        return $this->id;
+    }
+
+    /* Mise à jour compte avec le taux */
+
+    public function updateCompte(): bool
+    {
+        parent::updateCompte();
         $sql = '
             UPDATE `compte` 
             SET 
@@ -90,6 +99,6 @@ class CompteInteret extends Compte{
                 `ID` = :id
         ';
         Tools::queryBDD($sql, ['taux' => $this->taux, 'id' => $this->id ]);
-        return $this->id;
+        return true;
     }
 }

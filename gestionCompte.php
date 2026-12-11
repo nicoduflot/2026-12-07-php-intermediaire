@@ -40,22 +40,29 @@ include './src/includes/autoload.php';
                 if( isset($_POST['action']) && $_POST['action'] === 'edit'){
                     /* modification */
                     $compte = unserialize($_SESSION['compte']);
-                    var_dump($compte);
                     $compte->setNom($_POST['nom']);
                     $compte->setPrenom($_POST['prenom']);
                     $compte->setNumagence($_POST['numagence']);
                     $compte->setSolde($_POST['solde']);
                     ($compte->typeCompte() === 'CompteCheque')? $compte->setDecouvert($_POST['decouvert']) : $compte->setTaux($_POST['taux']) ;
                     $compte->getParams();
-                    var_dump($compte);
+                    $compte->updateCompte();
                     ?>
                     <script>
-                        //document.location.href = './classesetpdo.php';
+                        document.location.href = './classesetpdo.php';
                     </script>
                     <?php
                 }
                 /* suppression */
-                
+                if( isset($_POST['action']) && $_POST['action'] === 'supp'){
+                    $compte = unserialize($_SESSION['compte']);
+                    $compte->deleteCompte();
+                    ?>
+                    <script>
+                        document.location.href = './classesetpdo.php';
+                    </script>
+                    <?php
+                }
                 /* on viens du bouton "afficher compte" */
                 /*
                 GET avec action = show id = id du compte
@@ -286,13 +293,13 @@ include './src/includes/autoload.php';
                         case 'supp':
                         ?>
                             <form method="post" action="./gestionCompte.php">
-                                <input type="hidden" name="id" id="id" value="<?php ?>" />
+                                <input type="hidden" name="id" id="id" value="<?= $_GET['id'] ?>" />
                                 <input type="hidden" name="action" id="action" value="supp" />
                                 <p>
                                     <button class="btn btn-outline-success btn-small" type="submit">
                                         Valider la suppression
                                     </button>
-                                    <a href="./gestionCompte.php?action=show&id=<?php ?>"><button class="btn btn-outline-secondary btn-small" type="button">Annuler</button></a>
+                                    <a href="./gestionCompte.php?action=show&id=<?= $_GET['id'] ?>"><button class="btn btn-outline-secondary btn-small" type="button">Annuler</button></a>
                                 </p>
                             </form>
                         <?php

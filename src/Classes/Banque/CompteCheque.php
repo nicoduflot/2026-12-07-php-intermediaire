@@ -116,4 +116,10 @@ class CompteCheque extends Compte
         Tools::queryBDD($sql, ['cardid' => $this->cardid, 'id' => $this->id ]);
         return $this->id;
     }
+
+    public function deleteCompte(): bool{
+        parent::deleteCompte();
+        $this->carte->deleteCarte($this->cardid);
+        return true;
+    }
 }
