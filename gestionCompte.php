@@ -1,6 +1,10 @@
 <?php
 session_start();
 
+use Utils\Tools;
+use App\Banque\CompteCheque;
+use App\Banque\CompteInteret;
+use App\Banque\Compte_Factory;
 
 include './src/includes/autoload.php';
 ?>
@@ -48,6 +52,24 @@ include './src/includes/autoload.php';
                 /*
                 GET avec action = show id = id du compte
                 */
+                if( isset($_GET['action']) && isset($_GET['id']) && $_GET['id'] !== '' ){
+                    switch($_GET['action']){
+                        case 'show':
+                            $id = $_GET['id'];
+                            $sql = '
+                            SELECT 
+                                `cp`.*, `ct`.`cardnumber`, `ct`.`codepin` 
+                            FROM 
+                                `compte` as `cp` LEFT JOIN 
+                                `carte` as `ct` ON `cp`.`cardid` = `ct`.`id` 
+                            WHERE 
+                                `cp`.`id` = :id;
+                            ';
+                            $params = ['id' => $id];
+                            $req = Tools::queryBDD($sql, $params);
+                            $data = $req->fetch(PDO::FETCH_ASSOC);
+                            $compte = Compte_Factory::creerCompte($data['typecompte'], $data);
+                            var_dump($compte);
                             ?>
                             <table class="table">
                                 <thead>
@@ -105,9 +127,9 @@ include './src/includes/autoload.php';
                                 </tbody>
                             </table>
                         <?php
-
+                        break;
                         /* Modification du compte */
-
+                        case 'edit':
                                 /*var_dump($compte);*/
                                
                                 ?>
@@ -253,9 +275,9 @@ include './src/includes/autoload.php';
                                     </p>
                                 </form>
                                 <?php
-                                
+                        break;        
                         /* suppression d'un compte */
-                        
+                        case 'supp':
                         ?>
                             <form method="post" action="./gestionCompte.php">
                                 <input type="hidden" name="id" id="id" value="<?php ?>" />
@@ -268,13 +290,16 @@ include './src/includes/autoload.php';
                                 </p>
                             </form>
                         <?php
-                        
+                        break;
+                        default:
+                    }
+                }
                 ?>
                 <p>
                     <a href="./classesetpdo.php" title="Retour à la liste des compte"><button class="btn btn-secondary btn-small"><i class="bi bi-list"></i></button></a>
-                    <a href="./gestionCompte.php?action=show&id=<?php ?>" title="Voir le compte"><button class="btn btn-success btn-small"><i class="bi bi-card-text"></i></button></a>
-                    <a href="./gestionCompte.php?action=edit&id=<?php ?>" title="Éditer le compte"><button class="btn btn-secondary btn-small"><i class="bi bi-pencil-fill"></i></button></a>
-                    <a href="./gestionCompte.php?action=supp&id=<?php ?>" title="Supprimer le compte"><button class="btn btn-danger btn-small"><i class="bi bi-trash-fill"></i></button></a>
+                    <a href="./gestionCompte.php?action=show&id=<?= ( isset($_GET['id']) )? $_GET['id'] : '' ?>" title="Voir le compte"><button class="btn btn-success btn-small"><i class="bi bi-card-text"></i></button></a>
+                    <a href="./gestionCompte.php?action=edit&id=<?= ( isset($_GET['id']) )? $_GET['id'] : '' ?>" title="Éditer le compte"><button class="btn btn-secondary btn-small"><i class="bi bi-pencil-fill"></i></button></a>
+                    <a href="./gestionCompte.php?action=supp&id=<?= ( isset($_GET['id']) )? $_GET['id'] : '' ?>" title="Supprimer le compte"><button class="btn btn-danger btn-small"><i class="bi bi-trash-fill"></i></button></a>
                 </p>
             </article>
             <?php

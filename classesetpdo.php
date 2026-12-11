@@ -1,6 +1,8 @@
 <?php
 session_start();
 
+use Utils\Tools;
+
 include './src/includes/autoload.php';
 ?>
 <!DOCTYPE html>
@@ -42,7 +44,16 @@ include './src/includes/autoload.php';
                     <h2>Les comptes chèques enregistrés</h2>
                 </header>
                 <?php
-                
+                $sql = '
+                SELECT 
+                    `cp`.*, `ct`.`cardnumber`, `ct`.`codepin` 
+                FROM 
+                    `compte` as `cp` LEFT JOIN 
+                    `carte` as `ct` ON `cp`.`cardid` = `ct`.`id` 
+                WHERE 
+                    `cp`.`typecompte` = \'CompteCheque\';
+                ';
+                $req = Tools::queryBDD($sql);
                 ?>
                 <div class="table-responsive">
                     <table class="table table-dark table-striped">
@@ -64,24 +75,24 @@ include './src/includes/autoload.php';
                         <tbody>
                             <?php
                             /* on boucle sur les enregistrements reçus */
-                            
+                            while($compte = $req->fetch(PDO::FETCH_ASSOC)){
                             ?>
                                 <tr>
-                                    <td><?php ?></td>
-                                    <td><?php ?></td>
-                                    <td><?php ?></td>
-                                    <td><?php ?></td>
-                                    <td><?php ?></td>
-                                    <td><?php ?></td>
-                                    <td><?php ?></td>
-                                    <td><?php ?></td>
-                                    <td><?php ?></td>
-                                    <td><?php ?></td>
-                                    <td><a href="./gestionCompte.php?action=show&id=<?php ?>" title="Voir le compte"><button class="btn btn-primary btn-small"><i class="bi bi-card-text"></i></button></a>
+                                    <td><?= $compte['nom'] ?></td>
+                                    <td><?= $compte['prenom'] ?></td>
+                                    <td><?= $compte['numcompte'] ?></td>
+                                    <td><?= $compte['numagence'] ?></td>
+                                    <td><?= $compte['rib'] ?></td>
+                                    <td><?= $compte['iban'] ?></td>
+                                    <td><?= $compte['solde'] ?></td>
+                                    <td><?= $compte['decouvert'] ?></td>
+                                    <td><?= $compte['cardnumber'] ?></td>
+                                    <td><?= $compte['codepin'] ?></td>
+                                    <td><a href="./gestionCompte.php?action=show&id=<?= $compte['id'] ?>" title="Voir le compte"><button class="btn btn-primary btn-small"><i class="bi bi-card-text"></i></button></a>
                                     </td>
                                 </tr>
                             <?php
-                            
+                            }
                             ?>
                         </tbody>
                     </table>
@@ -92,7 +103,15 @@ include './src/includes/autoload.php';
                     <h2>Les comptes intérêts enregistrés</h2>
                 </header>
                 <?php
-                
+                $sql = '
+                    SELECT 
+                        `cp`.* 
+                    FROM 
+                        `compte` as `cp` 
+                    WHERE 
+                        `cp`.`typecompte` = \'CompteInteret\';
+                ';
+                $req = Tools::queryBDD($sql);
                 ?>
                 <div class="table-responsive">
                     <table class="table table-dark table-striped">
@@ -112,23 +131,23 @@ include './src/includes/autoload.php';
                         <tbody>
                             <?php
                             /* on boucle sur les enregistrements reçus */
-                            
+                            while($compte = $req->fetch(PDO::FETCH_ASSOC)){
                             ?>
                                 <tr>
-                                    <td><?php ?></td>
-                                    <td><?php ?></td>
-                                    <td><?php ?></td>
-                                    <td><?php ?></td>
-                                    <td><?php ?></td>
-                                    <td><?php ?></td>
-                                    <td><?php ?></td>
-                                    <td><?php ?></td>
+                                    <td><?= $compte['nom'] ?></td>
+                                    <td><?= $compte['prenom'] ?></td>
+                                    <td><?= $compte['numcompte'] ?></td>
+                                    <td><?= $compte['numagence'] ?></td>
+                                    <td><?= $compte['rib'] ?></td>
+                                    <td><?= $compte['iban'] ?></td>
+                                    <td><?= $compte['solde'] ?></td>
+                                    <td><?= $compte['taux'] ?></td>
                                     <td>
-                                        <a href="./gestionCompte.php?action=show&id=<?php ?>" title="Voir le compte"><button class="btn btn-primary btn-small"><i class="bi bi-card-text"></i></button></a>
+                                        <a href="./gestionCompte.php?action=show&id=<?= $compte['id'] ?>" title="Voir le compte"><button class="btn btn-primary btn-small"><i class="bi bi-card-text"></i></button></a>
                                     </td>
                                 </tr>
                             <?php
-                            
+                            }
                             ?>
                         </tbody>
                     </table>
