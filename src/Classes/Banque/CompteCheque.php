@@ -11,17 +11,17 @@ class CompteCheque extends Compte
     private object  $carte;
     private int     $cardid;
     /**
-     * @param string $nom - nom du détenteur
-     * @param string $prenom - prénom du détenteur
-     * @param string $numcompte - numéro de compte
-     * @param string $numagence - numéro d'agence
-     * @param string $rib
-     * @param string $iban
-     * @param string $numcarte
-     * @param string $codepin
-     * @param float $solde - Argent du compte
-     * @param float $decouvert - Autorisation de découvert (nombre positif)
-     * @param string $devise
+     * @param string    $nom - nom du détenteur
+     * @param string    $prenom - prénom du détenteur
+     * @param string    $numcompte - numéro de compte
+     * @param string    $numagence - numéro d'agence
+     * @param string    $rib
+     * @param string    $iban
+     * @param string    $numcarte
+     * @param string    $codepin
+     * @param float     $solde - Argent du compte
+     * @param float     $decouvert - Autorisation de découvert (nombre positif)
+     * @param string    $devise
      */
     public function __construct($nom, $prenom, $numcompte, $numagence, $rib, $iban, $numcarte, $codepin, $solde = 0, $decouvert = 0, $devise = '€')
     {

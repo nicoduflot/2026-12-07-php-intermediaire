@@ -2,3 +2,5 @@ uploads/*
 !uploads/important
 /src/Utils/Config_Interface.php
 cours/*
+src/Classes/rpg
+rpg.php

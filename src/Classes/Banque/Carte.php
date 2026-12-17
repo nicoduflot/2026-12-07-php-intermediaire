@@ -32,7 +32,7 @@ class Carte{
      *
      * @return  self
      */ 
-    public function setNumcarte($numcarte)
+    public function setNumcarte(string $numcarte)
     {
         $this->numcarte = $numcarte;
 
@@ -52,7 +52,7 @@ class Carte{
      *
      * @return  self
      */ 
-    public function setCodepin($codepin)
+    public function setCodepin(string $codepin)
     {
         $this->codepin = $codepin;
 
